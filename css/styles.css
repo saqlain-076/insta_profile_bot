@@ -7,7 +7,9 @@
 }
 
 :root {
-    --primary-color: #0095f6;
+    --primary-color: #ff1493;
+    --primary-light: #ff69b4;
+    --primary-gradient: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #ffa500 100%);
     --text-primary: #262626;
     --text-secondary: #8e8e8e;
     --border-color: #dbdbdb;
@@ -81,7 +83,10 @@ body {
     height: 86px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid var(--border-color);
+    border: 3px solid transparent;
+    background: var(--primary-gradient);
+    padding: 2px;
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
 }
 
 .profile-details {
@@ -93,8 +98,31 @@ body {
 
 .profile-username {
     font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 8px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.profile-stats-mini {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.stat-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
 }
 
 .profile-actions {
@@ -113,22 +141,27 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--primary-color);
+    background: var(--primary-gradient);
     color: white;
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+    transition: transform 0.2s;
 }
 
 .btn-primary:hover {
-    background-color: #0074cc;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 20, 147, 0.4);
 }
 
 .btn-secondary {
     background-color: var(--hover-background);
     color: var(--text-primary);
-    border: 1px solid var(--border-color);
+    border: 2px solid #f0f0f0;
+    transition: all 0.2s;
 }
 
 .btn-secondary:hover {
-    background-color: #e8e8e8;
+    background-color: #f0f0f0;
+    border-color: var(--primary-color);
 }
 
 /* Stats Section */
@@ -145,9 +178,13 @@ body {
 
 .stat-value {
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
     display: block;
     letter-spacing: -0.5px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .stat-label {
@@ -204,9 +241,16 @@ body {
     height: 64px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid transparent;
-    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border: 3px solid transparent;
+    background: var(--primary-gradient);
     padding: 2px;
+    box-shadow: 0 2px 8px rgba(255, 20, 147, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.highlight-image:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
 }
 
 .highlight-label {
@@ -241,7 +285,8 @@ body {
 }
 
 .tab-item.active {
-    border-bottom: 1px solid var(--text-primary);
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
 }
 
 .tab-icon {
@@ -282,6 +327,14 @@ body {
     gap: 20px;
     opacity: 0;
     transition: opacity 0.2s;
+}
+
+.post-item {
+    background: var(--primary-gradient);
+}
+
+.post-item:hover {
+    transform: scale(0.98);
 }
 
 .post-item:hover .post-overlay {
